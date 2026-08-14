@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Job Discovery — Modules</title>
+<meta name="description" content="Module kitchen sink for Job Discovery, using the same production CSS/JS as the live demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../static/css/variables.css">
+<link rel="stylesheet" href="../static/css/base.css">
+<link rel="stylesheet" href="../static/css/layout.css">
+<link rel="stylesheet" href="../static/css/components.css">
+<style>
+  body { padding: 32px; display: flex; flex-direction: column; gap: 48px; background: var(--background); align-items: flex-start; }
+  .col { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+  .col h3 { font: var(--text-caption-bold-desktop); margin-bottom: 4px; }
+  .row { display: flex; gap: 32px; align-items: flex-start; flex-wrap: wrap; }
+  /* Demo-only container to approximate the Figma frame width; the module itself is fluid (width: 100%).
+     Visually neutral on purpose — no background/border/radius/padding — so it doesn't read as part of the module.
+     Uses 100vw (not 100%) because .col is an auto-sized flex item with no definite width for a
+     percentage to resolve against — max-width:100% would silently no-op and let this overflow. */
+  .demo-frame { width: min(792px, calc(100vw - 64px)); }
+</style>
+</head>
+<body>
+  <div class="col">
+    <h3>Module / Search Prompt — Input</h3>
+    <div class="row">
+      <div class="demo-frame" id="sp-input-with-hint"></div>
+      <div class="demo-frame" style="width: min(400px, calc(100vw - 64px));" id="sp-input-without-hint"></div>
+    </div>
+    <p style="font: var(--text-caption-desktop); color: var(--text-secondary); max-width: 792px;">Left: with hint copy (bodyCopy=true). Right: without hint copy (bodyCopy=false), narrower demo frame.</p>
+  </div>
+
+  <div class="col">
+    <h3>Module / Search Prompt — Confirmation</h3>
+    <div class="demo-frame" id="sp-confirmation"></div>
+  </div>
+
+  <div class="col">
+    <h3>Module / Lead Card — Collapsed</h3>
+    <div class="demo-frame" id="lead-card-collapsed"></div>
+  </div>
+
+  <div class="col">
+    <h3>Module / Lead Card — Expanded, with showButton (e.g. Passed list context)</h3>
+    <div class="demo-frame" id="lead-card-expanded"></div>
+  </div>
+
+  <div class="col">
+    <h3>Module / Search Parameter</h3>
+    <div class="demo-frame">
+      <div class="search-parameter">
+        <p class="search-parameter__prompt">Does this align with what you’re looking for?</p>
+        <div class="search-parameter__card">
+          <div class="search-parameter__details">
+            <p class="search-parameter__title">Senior Product Designer — Toronto &amp; Remote (Canada)</p>
+            <hr class="search-parameter__divider">
+            <div class="search-parameter__tags">
+              <span class="tag tag--neutral">Senior</span>
+              <span class="tag tag--neutral">Toronto</span>
+              <span class="tag tag--neutral">Remote</span>
+              <span class="tag tag--neutral">Canada</span>
+              <span class="tag tag--neutral">Posted: Past Week</span>
+            </div>
+          </div>
+          <button class="cta" type="button">Find Leads</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <h3>Module / Lead Actions</h3>
+    <div class="lead-actions">
+      <button class="circle-cta" type="button" aria-label="Pass">
+        <svg viewBox="0 0 20 20"><path d="M1 1L19 19M1 19L19 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      </button>
+      <button class="cta" type="button">Not Relevant</button>
+      <button class="circle-cta" type="button" aria-label="Save">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-6.7-4.35-9.3-8.1C1 10.5 1.6 7 4.6 5.7 7 4.7 9.4 5.6 12 8.3c2.6-2.7 5-3.6 7.4-2.6 3 1.3 3.6 4.8 1.9 7.2C18.7 16.65 12 21 12 21z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="col">
+    <h3>Module / Lead List Item</h3>
+    <p style="font: var(--text-caption-desktop); color: var(--text-secondary); max-width: 792px;">Real production module (<code>leadListItem.js</code>), rendered via the actual <code>renderLeadListItem()</code> against two of the demo's fictional sample leads. First item shows the divider (divider=true); second/last item omits it (divider=false). Tab through both to see the shared Hover/Pressed/Focus treatment. The "..." Action Menu trigger and row click below call the real <code>openActionMenu()</code>/<code>openLeadDetailModal()</code> (dev-only no-op actions, doesn't touch app data).</p>
+    <div class="demo-frame" id="lli-demo"></div>
+  </div>
+
+  <div class="col">
+    <h3>Module / Action Menu</h3>
+    <p style="font: var(--text-caption-desktop); color: var(--text-secondary); max-width: 792px;">Real production module (<code>actionMenu.js</code>) — Saved/Passed's "..." overflow menu, centered over a scrim. Trigger below calls the actual <code>openActionMenu()</code> with a dev-only no-op "Remove" action.</p>
+    <button class="cta" type="button" id="am-trigger">Open Action Menu</button>
+  </div>
+
+  <div class="col">
+    <h3>Module / Lead Detail Modal</h3>
+    <p style="font: var(--text-caption-desktop); color: var(--text-secondary); max-width: 792px;">Real production module (<code>leadDetailModal.js</code>) — Saved/Passed's full Lead Card in a global overlay. Triggers below call the actual <code>openLeadDetailModal()</code>; the Move to Saved/Move to Passed buttons are wired to no-ops (dev-only, doesn't touch app data).</p>
+    <div class="row">
+      <button class="cta" type="button" id="ldm-trigger-plain">Open (Saved context)</button>
+      <button class="cta" type="button" id="ldm-trigger-saved">Open (Saved context, with Move to Passed)</button>
+      <button class="cta" type="button" id="ldm-trigger-passed">Open (Passed context, with Move to Saved)</button>
+    </div>
+  </div>
+
+  <div class="col">
+    <h3>Module / Content Banner</h3>
+    <p style="font: var(--text-caption-desktop); color: var(--text-secondary); max-width: 792px;">Real production module (<code>contentBanner.js</code>), rendered via the actual <code>renderContentBanner()</code>. Eyebrow is optional — e.g. Loading's banner omits it.</p>
+    <div class="row">
+      <div class="demo-frame" id="cb-with-eyebrow"></div>
+      <div class="demo-frame" id="cb-without-eyebrow"></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <h3>Module / Empty State</h3>
+    <p style="font: var(--text-caption-desktop); color: var(--text-secondary); max-width: 792px;">Real production module (<code>emptyState.js</code>), rendered via the actual <code>renderEmptyState()</code>/<code>initEmptyState()</code>. With-CTA variant (e.g. "No new leads") and without (e.g. "No saved leads yet").</p>
+    <div class="row">
+      <div class="demo-frame" id="es-with-cta"></div>
+      <div class="demo-frame" id="es-without-cta"></div>
+    </div>
+  </div>
+
+  <div class="col" style="width: 100%;">
+    <h3>Screen / Loading — discovery progress states</h3>
+    <p style="font: var(--text-caption-desktop); color: var(--text-secondary); max-width: 792px;">Real production rendering (<code>renderLoadingIndicator()</code> + <code>renderContentBanner()</code>, inside the actual <code>.lead-experience</code> composition), fed through the same <code>DISCOVERY_STAGE_COPY</code> mapping <code>loading.js</code> uses when simulating demo progress. Static examples only — no request of any kind is made by this preview.</p>
+    <div id="loading-states-demo" style="display: flex; flex-direction: column; gap: 32px; width: 100%;"></div>
+  </div>
+
+  <div class="col" style="width: 100%;">
+    <h3>Global Module / Navigation Header (Job Discovery style)</h3>
+    <p style="font: var(--text-caption-desktop); color: var(--text-secondary);">Full-width, real page chrome — not wrapped in a demo-frame. Resize the window to see Desktop/Laptop/Tablet (inline links) vs Mobile (hamburger — tap to open the full-screen menu, or press Escape / select a link to close it).</p>
+    <header class="global-nav-header" data-nav-header data-state="collapsed">
+      <button class="global-nav-header__toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="global-nav-links" aria-label="Open menu">
+        <span class="global-nav-header__icon global-nav-header__icon--menu">
+          <svg viewBox="0 0 24 18">
+            <path d="M23 16C23.5523 16 24 16.4477 24 17C24 17.5523 23.5523 18 23 18H1C0.447715 18 0 17.5523 0 17C0 16.4477 0.447715 16 1 16H23Z"/>
+            <path d="M23 8C23.5523 8 24 8.44772 24 9C24 9.55228 23.5523 10 23 10H1C0.447715 10 0 9.55228 0 9C0 8.44772 0.447715 8 1 8H23Z"/>
+            <path d="M23 0C23.5523 0 24 0.447715 24 1C24 1.55228 23.5523 2 23 2H1C0.447715 2 0 1.55228 0 1C0 0.447715 0.447715 0 1 0H23Z"/>
+          </svg>
+        </span>
+        <span class="global-nav-header__icon global-nav-header__icon--close">
+          <svg viewBox="0 0 26 26"><path d="M1 1L25 25M1 25L25 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        </span>
+      </button>
+      <nav class="global-nav-header__links" id="global-nav-links" aria-label="Primary">
+        <button class="nav-item" type="button" aria-current="page">Search</button>
+        <button class="nav-item" type="button">Leads</button>
+        <button class="nav-item" type="button">Saved</button>
+        <button class="nav-item" type="button">Passed</button>
+      </nav>
+    </header>
+  </div>
+
+  <div class="col" style="width: 100%;">
+    <h3>Global Module / Navigation Footer</h3>
+    <footer class="global-nav-footer">
+      <p class="global-nav-footer__text">Designed &amp; built by Jaedon Hall in Toronto 🇨🇦</p>
+      <a class="global-nav-footer__icon" href="https://www.linkedin.com/in/jaedonhall/" target="_blank" rel="noopener" aria-label="Jaedon Hall on LinkedIn">
+        <svg viewBox="0 0 24 24"><path d="M20.447 20.452H16.893V14.883C16.893 13.555 16.866 11.846 15.041 11.846C13.188 11.846 12.905 13.291 12.905 14.785V20.452H9.351V9H12.765V10.561H12.811C13.288 9.661 14.448 8.711 16.181 8.711C19.782 8.711 20.448 11.081 20.448 14.166L20.447 20.452ZM5.337 7.433C4.193 7.433 3.274 6.507 3.274 5.368C3.274 4.23 4.194 3.305 5.337 3.305C6.477 3.305 7.401 4.23 7.401 5.368C7.401 6.507 6.476 7.433 5.337 7.433ZM7.119 20.452H3.555V9H7.119V20.452ZM22.225 0H1.771C0.792 0 0 0.774 0 1.729V22.271C0 23.227 0.792 24 1.771 24H22.222C23.2 24 24 23.227 24 22.271V1.729C24 0.774 23.2 0 22.222 0H22.225Z"/></svg>
+      </a>
+    </footer>
+  </div>
+
+  <script type="module">
+    import { initTextAreaAutosize } from "../static/js/textAreaAutosize.js";
+    import { initLeadCard, renderLeadCard } from "../static/js/modules/leadCard.js";
+    import { initGlobalNavHeader } from "../static/js/modules/globalNavHeader.js";
+    import { renderContentBanner } from "../static/js/modules/contentBanner.js";
+    import { renderEmptyState, initEmptyState } from "../static/js/modules/emptyState.js";
+    import { openLeadDetailModal } from "../static/js/modules/leadDetailModal.js";
+    import { renderLeadListItem } from "../static/js/modules/leadListItem.js";
+    import { openActionMenu } from "../static/js/modules/actionMenu.js";
+    import { renderLoadingIndicator } from "../static/js/modules/loadingIndicator.js";
+    import { renderSearchPrompt, initSearchPrompt } from "../static/js/modules/searchPrompt.js";
+    import { DISCOVERY_STAGE_COPY } from "../static/js/views/loading.js";
+    import { getSampleLeads } from "../static/js/data/sampleLeads.js";
+    import { DEMO_PROMPT } from "../static/js/demoState.js";
+
+    document.querySelectorAll(".text-area__field").forEach(initTextAreaAutosize);
+    document.querySelectorAll("[data-nav-header]").forEach(initGlobalNavHeader);
+
+    // Two of the demo's fictional sample leads (see static/js/data/sampleLeads.js), reused here
+    // instead of separate hardcoded example content — one source of truth for "what a lead looks
+    // like" across the live demo and this kitchen sink.
+    const [leadA, leadB] = getSampleLeads();
+
+    // Module / Search Prompt
+    document.getElementById("sp-input-with-hint").innerHTML = renderSearchPrompt({ mode: "input", value: "" });
+    document.getElementById("sp-input-without-hint").innerHTML = renderSearchPrompt({ mode: "input", value: "", bodyCopy: false });
+    document.getElementById("sp-confirmation").innerHTML = renderSearchPrompt({ mode: "confirmation", value: DEMO_PROMPT });
+    [document.getElementById("sp-input-with-hint"), document.getElementById("sp-input-without-hint"), document.getElementById("sp-confirmation")]
+      .forEach((root) => initSearchPrompt(root, {}));
+
+    // Module / Lead Card — collapsed (default) and expanded-with-showMoveToSaved (Passed context)
+    const collapsedRoot = document.getElementById("lead-card-collapsed");
+    collapsedRoot.innerHTML = renderLeadCard(leadA);
+    initLeadCard(collapsedRoot.querySelector(".lead-card"));
+
+    const expandedRoot = document.getElementById("lead-card-expanded");
+    expandedRoot.innerHTML = renderLeadCard(leadA, { showMoveToSaved: true });
+    initLeadCard(expandedRoot.querySelector(".lead-card"));
+    // Drive the real Show more/less toggle once so this example renders expanded, exactly the
+    // interaction a visitor would trigger themselves — no separate expanded markup maintained.
+    expandedRoot.querySelector("[data-lead-card-toggle]").click();
+
+    document.getElementById("ldm-trigger-plain").addEventListener("click", (e) => {
+      openLeadDetailModal(leadA, { returnFocusTo: e.currentTarget });
+    });
+    document.getElementById("ldm-trigger-saved").addEventListener("click", (e) => {
+      openLeadDetailModal(leadA, {
+        showMoveToPassed: true,
+        onMoveToPassed: async () => {}, // dev-only no-op — real usage calls the API; this preview must not
+        returnFocusTo: e.currentTarget,
+      });
+    });
+    document.getElementById("ldm-trigger-passed").addEventListener("click", (e) => {
+      openLeadDetailModal(leadA, {
+        showMoveToSaved: true,
+        onMoveToSaved: async () => {}, // dev-only no-op — real usage calls the API; this preview must not
+        returnFocusTo: e.currentTarget,
+      });
+    });
+
+    // Module / Lead List Item — real renderLeadListItem(), two sample leads so the divider=false
+    // (last item) case is visible.
+    const lliLeads = [leadA, leadB];
+    const lliDemo = document.getElementById("lli-demo");
+    lliDemo.innerHTML = lliLeads
+      .map((lead, index) => renderLeadListItem(lead, { divider: index < lliLeads.length - 1 }))
+      .join("");
+    lliDemo.querySelectorAll("[data-lead-list-item]").forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        const lead = lliLeads.find((item) => item.id === trigger.dataset.leadListItem);
+        openLeadDetailModal(lead, { returnFocusTo: trigger });
+      });
+    });
+    lliDemo.querySelectorAll("[data-lead-list-item-menu]").forEach((menuButton) => {
+      menuButton.addEventListener("click", () => {
+        openActionMenu([{ label: "Remove", onSelect: async () => {} }], { // dev-only no-op
+          returnFocusTo: menuButton,
+        });
+      });
+    });
+
+    document.getElementById("am-trigger").addEventListener("click", (e) => {
+      openActionMenu([{ label: "Remove", onSelect: async () => {} }], { // dev-only no-op
+        returnFocusTo: e.currentTarget,
+      });
+    });
+
+    document.getElementById("cb-with-eyebrow").innerHTML = renderContentBanner({
+      eyebrow: "SET UP YOUR SEARCH",
+      heading: "What are you looking for?",
+      body: "Describe the opportunities you want to find.",
+    });
+    document.getElementById("cb-without-eyebrow").innerHTML = renderContentBanner({
+      heading: "Finding your leads…",
+      body: "Searching for opportunities that match your criteria.",
+    });
+
+    const esWithCta = document.getElementById("es-with-cta");
+    esWithCta.innerHTML = renderEmptyState({
+      heading: "No new leads right now :/",
+      body: "We couldn't find any new opportunities matching your preferences.",
+      cta: "Edit Search",
+    });
+    initEmptyState(esWithCta, { onCta: () => {} }); // dev-only no-op — real usage navigates stages
+
+    document.getElementById("es-without-cta").innerHTML = renderEmptyState({
+      heading: "No saved leads yet",
+      body: "Leads you save will appear here.",
+    });
+
+    // Screen / Loading — static examples of every discovery stage this demo simulates (see
+    // DISCOVERY_STAGE_COPY in views/loading.js), built from the same detail values api.js's
+    // simulated progress actually reports — no fabricated numbers, no live request.
+    const LOADING_PREVIEW_STATES = [
+      { label: "preparing", stage: "preparing", detail: undefined },
+      { label: "searching", stage: "searching", detail: { current: 3, total: 3 } },
+      { label: "reviewing", stage: "reviewing", detail: { count: 8 } },
+      { label: "evaluating", stage: "evaluating", detail: { evaluated: 8, total: 8 } },
+      { label: "finalizing", stage: "finalizing", detail: undefined },
+    ];
+    document.getElementById("loading-states-demo").innerHTML = LOADING_PREVIEW_STATES.map(({ label, stage, detail }) => `
+      <div>
+        <p style="font: var(--text-caption-bold-desktop); color: var(--text-secondary); margin-bottom: 8px;">${label}</p>
+        <div class="demo-frame" style="padding: 32px 16px; background: var(--surface); border-radius: 16px;">
+          <div class="lead-experience">
+            ${renderLoadingIndicator()}
+            ${renderContentBanner(DISCOVERY_STAGE_COPY[stage](detail))}
+          </div>
+        </div>
+      </div>
+    `).join("");
+  </script>
+</body>
+</html>

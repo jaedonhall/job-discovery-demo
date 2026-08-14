@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Job Discovery — Primitives</title>
+<meta name="description" content="Primitive kitchen sink for Job Discovery, using the same production CSS/JS as the live demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../static/css/variables.css">
+<link rel="stylesheet" href="../static/css/base.css">
+<link rel="stylesheet" href="../static/css/components.css">
+<style>
+  body { padding: 32px; display: flex; gap: 48px; flex-wrap: wrap; background: var(--background); align-items: flex-start; }
+  .col { display: flex; flex-direction: column; gap: 12px; }
+  .col h3 { font: var(--text-caption-bold-desktop); margin-bottom: 4px; }
+  .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+  <div class="col">
+    <h3>Text Link</h3>
+    <a href="#" class="text-link">Default link</a>
+    <a href="#" class="text-link" aria-disabled="true">Disabled link</a>
+    <button class="text-link" id="tl-icon">
+      <span class="text-link__icon"><svg viewBox="0 0 12 10"><path d="M6.30265 0.198767C6.57824 -0.0663227 7.02513 -0.0661885 7.30081 0.198767L11.7933 4.51994C12.0689 4.7851 12.0689 5.2149 11.7933 5.48006L7.30081 9.80123C7.02513 10.0662 6.57824 10.0663 6.30265 9.80123C6.02705 9.53614 6.02719 9.10629 6.30265 8.84112L9.59012 5.67898H0.705885C0.316036 5.67898 0 5.37499 0 5C0 4.62501 0.316036 4.32102 0.705885 4.32102H9.59012L6.30265 1.15888C6.02719 0.893708 6.02705 0.463856 6.30265 0.198767Z"/></svg></span>
+      With icon
+    </button>
+  </div>
+
+  <div class="col">
+    <h3>Nav Item</h3>
+    <nav class="row">
+      <button class="nav-item">Search</button>
+      <button class="nav-item" aria-current="page">Leads</button>
+      <button class="nav-item">Saved</button>
+      <button class="nav-item" disabled>Passed</button>
+    </nav>
+  </div>
+
+  <div class="col">
+    <h3>Tag</h3>
+    <div class="row">
+      <span class="tag tag--strong"><span class="tag__icon"><svg viewBox="0 0 17.5277 17.5277"><path d="M8.43663 0.202985C8.51455 -0.0676616 9.01313 -0.0676617 9.09105 0.202985C10.2548 4.24529 13.2824 7.27286 17.3247 8.43664C17.5953 8.51455 17.5953 9.01314 17.3247 9.09106C13.2824 10.2548 10.2548 13.2824 9.09105 17.3247C9.01313 17.5953 8.51455 17.5953 8.43663 17.3247C7.27286 13.2824 4.24529 10.2548 0.202985 9.09106C-0.0676615 9.01314 -0.0676619 8.51455 0.202985 8.43664C4.24529 7.27286 7.27286 4.24529 8.43663 0.202985Z"/></svg></span>STRONG FIT</span>
+      <span class="tag tag--medium"><span class="tag__icon"><svg viewBox="0 0 17.5277 17.5277"><path d="M8.43663 0.202985C8.51455 -0.0676616 9.01313 -0.0676617 9.09105 0.202985C10.2548 4.24529 13.2824 7.27286 17.3247 8.43664C17.5953 8.51455 17.5953 9.01314 17.3247 9.09106C13.2824 10.2548 10.2548 13.2824 9.09105 17.3247C9.01313 17.5953 8.51455 17.5953 8.43663 17.3247C7.27286 13.2824 4.24529 10.2548 0.202985 9.09106C-0.0676615 9.01314 -0.0676619 8.51455 0.202985 8.43664C4.24529 7.27286 7.27286 4.24529 8.43663 0.202985Z"/></svg></span>MEDIUM FIT</span>
+      <span class="tag tag--weak"><span class="tag__icon"><svg viewBox="0 0 17.5277 17.5277"><path d="M8.43663 0.202985C8.51455 -0.0676616 9.01313 -0.0676617 9.09105 0.202985C10.2548 4.24529 13.2824 7.27286 17.3247 8.43664C17.5953 8.51455 17.5953 9.01314 17.3247 9.09106C13.2824 10.2548 10.2548 13.2824 9.09105 17.3247C9.01313 17.5953 8.51455 17.5953 8.43663 17.3247C7.27286 13.2824 4.24529 10.2548 0.202985 9.09106C-0.0676615 9.01314 -0.0676619 8.51455 0.202985 8.43664C4.24529 7.27286 7.27286 4.24529 8.43663 0.202985Z"/></svg></span>WEAK FIT</span>
+      <span class="tag tag--ai"><span class="tag__icon"><svg viewBox="0 0 17.5277 17.5277"><path d="M8.43663 0.202985C8.51455 -0.0676616 9.01313 -0.0676617 9.09105 0.202985C10.2548 4.24529 13.2824 7.27286 17.3247 8.43664C17.5953 8.51455 17.5953 9.01314 17.3247 9.09106C13.2824 10.2548 10.2548 13.2824 9.09105 17.3247C9.01313 17.5953 8.51455 17.5953 8.43663 17.3247C7.27286 13.2824 4.24529 10.2548 0.202985 9.09106C-0.0676615 9.01314 -0.0676619 8.51455 0.202985 8.43664C4.24529 7.27286 7.27286 4.24529 8.43663 0.202985Z"/></svg></span>AI</span>
+      <span class="tag tag--neutral"><span class="tag__icon"><svg viewBox="0 0 17.5277 17.5277"><path d="M8.43663 0.202985C8.51455 -0.0676616 9.01313 -0.0676617 9.09105 0.202985C10.2548 4.24529 13.2824 7.27286 17.3247 8.43664C17.5953 8.51455 17.5953 9.01314 17.3247 9.09106C13.2824 10.2548 10.2548 13.2824 9.09105 17.3247C9.01313 17.5953 8.51455 17.5953 8.43663 17.3247C7.27286 13.2824 4.24529 10.2548 0.202985 9.09106C-0.0676615 9.01314 -0.0676619 8.51455 0.202985 8.43664C4.24529 7.27286 7.27286 4.24529 8.43663 0.202985Z"/></svg></span>Lorem Ipsum</span>
+    </div>
+  </div>
+
+  <div class="col">
+    <h3>CTA — Primary</h3>
+    <div class="row">
+      <button class="cta">Lorem Ipsum</button>
+      <button class="cta" disabled>Lorem Ipsum</button>
+      <button class="cta">
+        <span class="cta__icon"><svg viewBox="0 0 12 10"><path d="M6.30265 0.198767C6.57824 -0.0663227 7.02513 -0.0661885 7.30081 0.198767L11.7933 4.51994C12.0689 4.7851 12.0689 5.2149 11.7933 5.48006L7.30081 9.80123C7.02513 10.0662 6.57824 10.0663 6.30265 9.80123C6.02705 9.53614 6.02719 9.10629 6.30265 8.84112L9.59012 5.67898H0.705885C0.316036 5.67898 0 5.37499 0 5C0 4.62501 0.316036 4.32102 0.705885 4.32102H9.59012L6.30265 1.15888C6.02719 0.893708 6.02705 0.463856 6.30265 0.198767Z"/></svg></span>
+        With icon
+      </button>
+      <button class="cta" disabled>
+        <span class="cta__icon"><svg viewBox="0 0 12 10"><path d="M6.30265 0.198767C6.57824 -0.0663227 7.02513 -0.0661885 7.30081 0.198767L11.7933 4.51994C12.0689 4.7851 12.0689 5.2149 11.7933 5.48006L7.30081 9.80123C7.02513 10.0662 6.57824 10.0663 6.30265 9.80123C6.02705 9.53614 6.02719 9.10629 6.30265 8.84112L9.59012 5.67898H0.705885C0.316036 5.67898 0 5.37499 0 5C0 4.62501 0.316036 4.32102 0.705885 4.32102H9.59012L6.30265 1.15888C6.02719 0.893708 6.02705 0.463856 6.30265 0.198767Z"/></svg></span>
+        With icon
+      </button>
+    </div>
+  </div>
+
+  <div class="col">
+    <h3>CTA — Tertiary</h3>
+    <div class="row">
+      <button class="cta cta--tertiary">Lorem Ipsum</button>
+      <button class="cta cta--tertiary" disabled>Lorem Ipsum</button>
+      <button class="cta cta--tertiary">
+        <span class="cta__icon"><svg viewBox="0 0 12 10"><path d="M6.30265 0.198767C6.57824 -0.0663227 7.02513 -0.0661885 7.30081 0.198767L11.7933 4.51994C12.0689 4.7851 12.0689 5.2149 11.7933 5.48006L7.30081 9.80123C7.02513 10.0662 6.57824 10.0663 6.30265 9.80123C6.02705 9.53614 6.02719 9.10629 6.30265 8.84112L9.59012 5.67898H0.705885C0.316036 5.67898 0 5.37499 0 5C0 4.62501 0.316036 4.32102 0.705885 4.32102H9.59012L6.30265 1.15888C6.02719 0.893708 6.02705 0.463856 6.30265 0.198767Z"/></svg></span>
+        With icon
+      </button>
+      <button class="cta cta--tertiary" disabled>
+        <span class="cta__icon"><svg viewBox="0 0 12 10"><path d="M6.30265 0.198767C6.57824 -0.0663227 7.02513 -0.0661885 7.30081 0.198767L11.7933 4.51994C12.0689 4.7851 12.0689 5.2149 11.7933 5.48006L7.30081 9.80123C7.02513 10.0662 6.57824 10.0663 6.30265 9.80123C6.02705 9.53614 6.02719 9.10629 6.30265 8.84112L9.59012 5.67898H0.705885C0.316036 5.67898 0 5.37499 0 5C0 4.62501 0.316036 4.32102 0.705885 4.32102H9.59012L6.30265 1.15888C6.02719 0.893708 6.02705 0.463856 6.30265 0.198767Z"/></svg></span>
+        With icon
+      </button>
+    </div>
+  </div>
+
+  <div class="col">
+    <h3>Circle CTA</h3>
+    <div class="row">
+      <button class="circle-cta" aria-label="Example action">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-6.7-4.35-9.3-8.1C1 10.5 1.6 7 4.6 5.7 7 4.7 9.4 5.6 12 8.3c2.6-2.7 5-3.6 7.4-2.6 3 1.3 3.6 4.8 1.9 7.2C18.7 16.65 12 21 12 21z"/></svg>
+      </button>
+      <button class="circle-cta" aria-label="Disabled example" disabled>
+        <svg viewBox="0 0 24 24"><path d="M12 21s-6.7-4.35-9.3-8.1C1 10.5 1.6 7 4.6 5.7 7 4.7 9.4 5.6 12 8.3c2.6-2.7 5-3.6 7.4-2.6 3 1.3 3.6 4.8 1.9 7.2C18.7 16.65 12 21 12 21z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="col">
+    <h3>Primitive / Action Menu Item</h3>
+    <div class="action-menu">
+      <div class="action-menu-item">
+        <button class="action-menu-item__trigger" type="button">Remove</button>
+        <hr class="action-menu-item__divider">
+      </div>
+      <div class="action-menu-item">
+        <button class="action-menu-item__trigger" type="button">Remove</button>
+      </div>
+    </div>
+    <p style="font: var(--text-caption-desktop); color: var(--text-secondary); max-width: 792px;">First item shows the divider (last item in a menu omits it, same convention as Lead List Item). Tab through to see Hover/Pressed/Focus (Hover and Pressed intentionally share one treatment for V1).</p>
+  </div>
+
+  <div class="col" style="width: 343px;">
+    <h3>Text Area</h3>
+    <label for="ta-empty" style="font: var(--text-caption-bold-desktop); color: var(--text-primary);">Search prompt</label>
+    <div class="text-area">
+      <textarea id="ta-empty" class="text-area__field" placeholder="Describe what you’re looking for..."></textarea>
+      <span class="text-area__icon" aria-hidden="true">
+        <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(10.8 10.8)">
+            <path d="M9.7 18.2C14.3944 18.2 18.2 14.3944 18.2 9.7C18.2 5.00558 14.3944 1.2 9.7 1.2C5.00558 1.2 1.2 5.00558 1.2 9.7C1.2 14.3944 5.00558 18.2 9.7 18.2Z" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M15.8 15.8L21.9 21.9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g transform="translate(17.494 17.494)">
+            <path d="M2.97144 0.0808864C3.004 -0.0269622 3.20798 -0.0269621 3.24054 0.0808865C3.66557 1.48878 4.7232 2.54641 6.13109 2.97144C6.23894 3.004 6.23894 3.20798 6.13109 3.24054C4.7232 3.66557 3.66557 4.7232 3.24054 6.13109C3.20798 6.23894 3.004 6.23894 2.97144 6.13109C2.54641 4.7232 1.48878 3.66557 0.0808864 3.24054C-0.0269622 3.20798 -0.0269621 3.004 0.0808865 2.97144C1.48878 2.54641 2.54641 1.48878 2.97144 0.0808864Z" fill="currentColor"/>
+          </g>
+          <g transform="translate(28.492 9.49)">
+            <path d="M1.75512 0.0789166C1.79536 -0.0263056 2.02476 -0.0263055 2.065 0.0789168C2.36096 0.852987 2.96713 1.45916 3.7412 1.75512C3.84642 1.79536 3.84642 2.02476 3.7412 2.065C2.96713 2.36096 2.36096 2.96713 2.065 3.7412C2.02476 3.84643 1.79536 3.84643 1.75512 3.7412C1.45916 2.96713 0.852986 2.36096 0.0789167 2.065C-0.0263055 2.02476 -0.0263056 1.79536 0.0789167 1.75512C0.852986 1.45916 1.45916 0.852987 1.75512 0.0789166Z" fill="currentColor"/>
+          </g>
+        </svg>
+      </span>
+    </div>
+    <label for="ta-filled" style="font: var(--text-caption-bold-desktop); color: var(--text-primary);">Search prompt (filled, grows with content)</label>
+    <div class="text-area">
+      <textarea id="ta-filled" class="text-area__field">I’m looking for product design role postings from within the last week. The roles can be Canada-wide, and I’m open to relocation. I have a strong preference for senior design roles, but I’m open to other roles as well.</textarea>
+      <span class="text-area__icon" aria-hidden="true">
+        <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(10.8 10.8)">
+            <path d="M9.7 18.2C14.3944 18.2 18.2 14.3944 18.2 9.7C18.2 5.00558 14.3944 1.2 9.7 1.2C5.00558 1.2 1.2 5.00558 1.2 9.7C1.2 14.3944 5.00558 18.2 9.7 18.2Z" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M15.8 15.8L21.9 21.9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g transform="translate(17.494 17.494)">
+            <path d="M2.97144 0.0808864C3.004 -0.0269622 3.20798 -0.0269621 3.24054 0.0808865C3.66557 1.48878 4.7232 2.54641 6.13109 2.97144C6.23894 3.004 6.23894 3.20798 6.13109 3.24054C4.7232 3.66557 3.66557 4.7232 3.24054 6.13109C3.20798 6.23894 3.004 6.23894 2.97144 6.13109C2.54641 4.7232 1.48878 3.66557 0.0808864 3.24054C-0.0269622 3.20798 -0.0269621 3.004 0.0808865 2.97144C1.48878 2.54641 2.54641 1.48878 2.97144 0.0808864Z" fill="currentColor"/>
+          </g>
+          <g transform="translate(28.492 9.49)">
+            <path d="M1.75512 0.0789166C1.79536 -0.0263056 2.02476 -0.0263055 2.065 0.0789168C2.36096 0.852987 2.96713 1.45916 3.7412 1.75512C3.84642 1.79536 3.84642 2.02476 3.7412 2.065C2.96713 2.36096 2.36096 2.96713 2.065 3.7412C2.02476 3.84643 1.79536 3.84643 1.75512 3.7412C1.45916 2.96713 0.852986 2.36096 0.0789167 2.065C-0.0263055 2.02476 -0.0263056 1.79536 0.0789167 1.75512C0.852986 1.45916 1.45916 0.852987 1.75512 0.0789166Z" fill="currentColor"/>
+          </g>
+        </svg>
+      </span>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initTextAreaAutosize } from "../static/js/textAreaAutosize.js";
+    document.querySelectorAll(".text-area__field").forEach(initTextAreaAutosize);
+  </script>
+</body>
+</html>

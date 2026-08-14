@@ -1,12 +1,62 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Job Discovery Demo</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Job Discovery — Interactive Demo</title>
+  <meta name="description" content="Static portfolio demo of Job Discovery, a lead-review tool for product design job hunting. Sample data only — no live LinkedIn or AI backend.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/variables.css">
+  <link rel="stylesheet" href="static/css/base.css">
+  <link rel="stylesheet" href="static/css/layout.css">
+  <link rel="stylesheet" href="static/css/components.css">
+  <link rel="stylesheet" href="static/css/demo.css">
 </head>
 <body>
-  <h1>Job Discovery Demo</h1>
-  <p>Static portfolio demo coming soon.</p>
+  <header class="global-nav-header" data-nav-header data-state="collapsed">
+    <button class="global-nav-header__toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="global-nav-links" aria-label="Open menu">
+      <span class="global-nav-header__icon global-nav-header__icon--menu">
+        <svg viewBox="0 0 24 18">
+          <path d="M23 16C23.5523 16 24 16.4477 24 17C24 17.5523 23.5523 18 23 18H1C0.447715 18 0 17.5523 0 17C0 16.4477 0.447715 16 1 16H23Z"/>
+          <path d="M23 8C23.5523 8 24 8.44772 24 9C24 9.55228 23.5523 10 23 10H1C0.447715 10 0 9.55228 0 9C0 8.44772 0.447715 8 1 8H23Z"/>
+          <path d="M23 0C23.5523 0 24 0.447715 24 1C24 1.55228 23.5523 2 23 2H1C0.447715 2 0 1.55228 0 1C0 0.447715 0.447715 0 1 0H23Z"/>
+        </svg>
+      </span>
+      <span class="global-nav-header__icon global-nav-header__icon--close">
+        <svg viewBox="0 0 26 26"><path d="M1 1L25 25M1 25L25 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      </span>
+    </button>
+    <nav class="global-nav-header__links" id="global-nav-links" aria-label="Primary">
+      <button class="nav-item" type="button" data-nav-item="search">Search</button>
+      <button class="nav-item" type="button" data-nav-item="leads">Leads</button>
+      <button class="nav-item" type="button" data-nav-item="saved">Saved</button>
+      <button class="nav-item" type="button" data-nav-item="passed">Passed</button>
+    </nav>
+  </header>
+
+  <main id="app">
+    <section id="search-setup" class="stage"></section>
+    <section id="search-confirmation" class="stage" hidden></section>
+    <section id="loading" class="stage" hidden></section>
+    <section id="lead-review" class="stage" hidden></section>
+    <section id="saved" class="stage" hidden></section>
+    <section id="passed" class="stage" hidden></section>
+  </main>
+
+  <footer class="global-nav-footer">
+    <div class="global-nav-footer__group">
+      <p class="global-nav-footer__text">Designed &amp; built by Jaedon Hall in Toronto 🇨🇦</p>
+      <p class="demo-disclosure">Demo mode — uses sample data. Live LinkedIn discovery is disabled.</p>
+      <button class="text-link global-nav-footer__reset" type="button" data-demo-reset>Reset Demo</button>
+    </div>
+    <a class="global-nav-footer__icon" href="https://www.linkedin.com/in/jaedonhall/" target="_blank" rel="noopener" aria-label="Jaedon Hall on LinkedIn">
+      <svg viewBox="0 0 24 24"><path d="M20.447 20.452H16.893V14.883C16.893 13.555 16.866 11.846 15.041 11.846C13.188 11.846 12.905 13.291 12.905 14.785V20.452H9.351V9H12.765V10.561H12.811C13.288 9.661 14.448 8.711 16.181 8.711C19.782 8.711 20.448 11.081 20.448 14.166L20.447 20.452ZM5.337 7.433C4.193 7.433 3.274 6.507 3.274 5.368C3.274 4.23 4.194 3.305 5.337 3.305C6.477 3.305 7.401 4.23 7.401 5.368C7.401 6.507 6.476 7.433 5.337 7.433ZM7.119 20.452H3.555V9H7.119V20.452ZM22.225 0H1.771C0.792 0 0 0.774 0 1.729V22.271C0 23.227 0.792 24 1.771 24H22.222C23.2 24 24 23.227 24 22.271V1.729C24 0.774 23.2 0 22.222 0H22.225Z"/></svg>
+    </a>
+  </footer>
+
+  <script type="module" src="static/js/app.js"></script>
+  <script type="module" src="static/js/demoReset.js"></script>
 </body>
 </html>
